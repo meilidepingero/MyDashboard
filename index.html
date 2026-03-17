@@ -2101,6 +2101,15 @@ init();
    SPLASH SCREEN
    ============================ */
 (function() {
+  const splash = document.getElementById('splashScreen');
+  if (!splash) return;
+
+  // 只在首次访问时显示封面，之后直接进入
+  if (localStorage.getItem('splashSeen')) {
+    splash.remove();
+    return;
+  }
+
   const d = new Date();
   const days = ['日','一','二','三','四','五','六'];
   const greetings = ['早安','上午好','中午好','下午好','傍晚好','晚安'];
@@ -2114,6 +2123,7 @@ init();
 function dismissSplash() {
   const splash = document.getElementById('splashScreen');
   if (!splash) return;
+  localStorage.setItem('splashSeen', '1');
   splash.classList.add('hide');
   setTimeout(() => splash.remove(), 600);
 }
