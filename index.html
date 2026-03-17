@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的工作站 ✦ My Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* === CSS VARIABLES & BASE === */
+:root {
+  --coral: #FF6B6B;
+  --coral-light: #FFA5A5;
+  --turquoise: #4ECDC4;
+  --turquoise-light: #A8E6CF;
+  --lavender: #A78BFA;
+  --lavender-light: #DDD6FE;
+  --sunshine: #FBBF24;
+  --sunshine-light: #FDE68A;
+  --mint: #6EE7B7;
+  --mint-light: #A7F3D0;
+  --bubblegum: #F472B6;
+  --bubblegum-light: #FBCFE8;
+  --sky: #38BDF8;
+  --sky-light: #BAE6FD;
+  --peach: #FB923C;
+  --peach-light: #FED7AA;
+  --bg: #FFF8F0;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --text-light: #64748B;
+  --radius: 18px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-hover: 0 8px 32px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans SC', 'Quicksand', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: 100px;
+}
+
+/* Background pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(78,205,196,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 10%, rgba(167,139,250,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(255,107,107,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 90% 70%, rgba(251,191,36,0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+h1, h2, h3, .font-display { font-family: 'Quicksand', 'Noto Sans SC', sans-serif; }
+.font-handwrite { font-family: 'Caveat', cursive; }
+
+/* === SPLASH SCREEN === */
+.splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(135deg, #FFF8F0 0%, #FDE8E0 30%, #E8E0FD 60%, #D0F0E8 100%);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.splash.hide {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+.splash-bg-circles {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.splash-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: splash-float 8s ease-in-out infinite alternate;
+}
+.splash-circle:nth-child(1) {
+  width: 300px; height: 300px;
+  background: var(--coral);
+  top: -80px; left: -60px;
+  animation-delay: 0s;
+}
+.splash-circle:nth-child(2) {
+  width: 220px; height: 220px;
+  background: var(--lavender);
+  top: 30%; right: -40px;
+  animation-delay: -2s;
+  animation-duration: 10s;
+}
+.splash-circle:nth-child(3) {
+  width: 350px; height: 350px;
+  background: var(--turquoise);
+  bottom: -100px; left: 20%;
+  animation-delay: -4s;
+  animation-duration: 12s;
+}
+.splash-circle:nth-child(4) {
+  width: 180px; height: 180px;
+  background: var(--sunshine);
+  top: 15%; left: 60%;
+  animation-delay: -1s;
+  animation-duration: 9s;
+}
+.splash-circle:nth-child(5) {
+  width: 260px; height: 260px;
+  background: var(--bubblegum);
+  bottom: 10%; right: 10%;
+  animation-delay: -3s;
+  animation-duration: 11s;
+}
+@keyframes splash-float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -30px) scale(1.1); }
+}
+
+.splash-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  animation: fadeUp 0.8s ease-out both;
+}
+.splash-icon {
+  width: 100px; height: 100px;
+  margin: 0 auto 28px;
+  background: linear-gradient(135deg, var(--coral), var(--lavender), var(--turquoise));
+  border-radius: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+  box-shadow: 0 12px 40px rgba(167,139,250,0.3), 0 4px 12px rgba(255,107,107,0.2);
+  animation: splash-icon-bob 3s ease-in-out infinite;
+  transform: rotate(-3deg);
+}
+@keyframes splash-icon-bob {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-8px); }
+}
+.splash-title {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 2.6rem;
+  background: linear-gradient(135deg, var(--coral), var(--lavender), var(--turquoise));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.splash-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: var(--text-light);
+  margin-bottom: 36px;
+  animation: fadeUp 0.8s ease-out 0.2s both;
+}
+.splash-features {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.splash-feat {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  backdrop-filter: blur(8px);
+  animation: popIn 0.5s ease-out both;
+}
+.splash-feat:nth-child(1) { animation-delay: 0.3s; }
+.splash-feat:nth-child(2) { animation-delay: 0.4s; }
+.splash-feat:nth-child(3) { animation-delay: 0.5s; }
+.splash-feat:nth-child(4) { animation-delay: 0.6s; }
+.splash-enter {
+  padding: 14px 40px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--coral), var(--lavender));
+  color: white;
+  font-family: 'Quicksand', 'Noto Sans SC', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(167,139,250,0.35);
+  transition: all 0.3s ease;
+  animation: popIn 0.5s ease-out 0.7s both;
+  letter-spacing: 0.5px;
+}
+.splash-enter:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 32px rgba(167,139,250,0.45);
+}
+.splash-enter:active { transform: translateY(0) scale(0.98); }
+.splash-hint {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  opacity: 0.6;
+  animation: fadeUp 0.5s ease-out 0.9s both;
+}
+.splash-date {
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  margin-bottom: 6px;
+  animation: fadeUp 0.8s ease-out 0.15s both;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--lavender-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--lavender); }
+
+/* === ANIMATIONS === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  70% { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255,107,107,0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255,107,107,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,107,107,0); }
+}
+.anim-fade-up { animation: fadeUp 0.5s ease-out both; }
+.anim-pop { animation: popIn 0.4s ease-out both; }
+.anim-slide-down { animation: slideDown 0.35s ease-out both; }
+
+/* === NAVIGATION === */
+.nav-bar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,248,240,0.85);
+  backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  padding: 12px 24px;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700; font-size: 1.35rem;
+  background: linear-gradient(135deg, var(--coral), var(--lavender), var(--turquoise));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-brand .brand-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--coral), var(--lavender));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  -webkit-text-fill-color: white;
+}
+.nav-date {
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+/* === TABS === */
+.tab-bar {
+  display: flex; gap: 6px;
+  background: white;
+  border-radius: 14px;
+  padding: 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+.tab-btn {
+  padding: 8px 18px;
+  border-radius: 11px;
+  border: none;
+  background: transparent;
+  font-family: 'Quicksand', 'Noto Sans SC', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.tab-btn:hover { background: rgba(0,0,0,0.03); color: var(--text); }
+.tab-btn.active {
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.tab-btn[data-tab="memo"].active { background: linear-gradient(135deg, var(--coral), var(--peach)); }
+.tab-btn[data-tab="calendar"].active { background: linear-gradient(135deg, var(--turquoise), var(--mint)); }
+.tab-btn[data-tab="scrapbook"].active { background: linear-gradient(135deg, var(--lavender), var(--bubblegum)); }
+.tab-btn[data-tab="notes"].active { background: linear-gradient(135deg, var(--sunshine), var(--peach)); }
+
+/* === MAIN CONTENT === */
+.main-content {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeUp 0.4s ease-out; }
+
+/* === CARDS === */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: none;
+  font-family: 'Quicksand', 'Noto Sans SC', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn:active { transform: scale(0.96); }
+.btn-coral { background: var(--coral); color: white; }
+.btn-coral:hover { background: #ff5252; box-shadow: 0 4px 16px rgba(255,107,107,0.3); }
+.btn-turquoise { background: var(--turquoise); color: white; }
+.btn-turquoise:hover { background: #3dbdb4; box-shadow: 0 4px 16px rgba(78,205,196,0.3); }
+.btn-lavender { background: var(--lavender); color: white; }
+.btn-lavender:hover { background: #9173f0; box-shadow: 0 4px 16px rgba(167,139,250,0.3); }
+.btn-sunshine { background: var(--sunshine); color: white; }
+.btn-sunshine:hover { background: #f0ad0e; box-shadow: 0 4px 16px rgba(251,191,36,0.3); }
+.btn-ghost {
+  background: transparent;
+  border: 2px dashed rgba(0,0,0,0.12);
+  color: var(--text-light);
+}
+.btn-ghost:hover { border-color: var(--lavender); color: var(--lavender); }
+.btn-sm { padding: 5px 12px; font-size: 0.78rem; border-radius: 9px; }
+.btn-icon {
+  width: 36px; height: 36px;
+  padding: 0; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+/* === INPUTS === */
+.input {
+  width: 100%;
+  padding: 10px 16px;
+  border: 2px solid rgba(0,0,0,0.06);
+  border-radius: 12px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: rgba(0,0,0,0.01);
+  transition: border-color 0.25s, box-shadow 0.25s;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--lavender);
+  box-shadow: 0 0 0 3px var(--lavender-light);
+}
+.input::placeholder { color: #CBD5E1; }
+
+/* === PRIORITY BADGES === */
+.priority-high { background: var(--coral-light); color: #DC2626; }
+.priority-medium { background: var(--sunshine-light); color: #D97706; }
+.priority-low { background: var(--mint-light); color: #059669; }
+.priority-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* === MEMO STYLES === */
+.memo-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.01);
+  border: 1px solid rgba(0,0,0,0.04);
+  margin-bottom: 8px;
+  transition: all 0.25s;
+  animation: slideDown 0.3s ease-out both;
+}
+.memo-item:hover { background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.08); }
+.memo-item.completed .memo-text { text-decoration: line-through; opacity: 0.5; }
+.memo-check {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--lavender-light);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+  flex-shrink: 0;
+  background: white;
+}
+.memo-check:hover { border-color: var(--lavender); }
+.memo-check.checked {
+  background: linear-gradient(135deg, var(--turquoise), var(--mint));
+  border-color: var(--turquoise);
+  color: white;
+}
+.memo-text { flex: 1; font-size: 0.92rem; line-height: 1.5; }
+.memo-delete {
+  opacity: 0; width: 28px; height: 28px;
+  border-radius: 8px; border: none;
+  background: var(--coral-light); color: var(--coral);
+  cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.memo-item:hover .memo-delete { opacity: 1; }
+.memo-delete:hover { background: var(--coral); color: white; }
+
+/* === CALENDAR === */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-header {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  padding: 8px 0;
+  font-family: 'Quicksand', sans-serif;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.88rem;
+  font-weight: 500;
+  position: relative;
+  gap: 3px;
+}
+.cal-day:hover { background: rgba(0,0,0,0.04); }
+.cal-day.today {
+  background: linear-gradient(135deg, var(--lavender), var(--bubblegum));
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgba(167,139,250,0.3);
+}
+.cal-day.selected {
+  background: linear-gradient(135deg, var(--turquoise), var(--mint));
+  color: white;
+  font-weight: 700;
+}
+.cal-day.other-month { opacity: 0.3; }
+.cal-dots {
+  display: flex; gap: 3px;
+  position: absolute; bottom: 4px;
+}
+.cal-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+}
+
+/* === SCRAPBOOK === */
+.scrap-grid {
+  columns: 2;
+  column-gap: 16px;
+}
+@media (min-width: 768px) { .scrap-grid { columns: 3; } }
+.scrap-card {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  animation: popIn 0.4s ease-out both;
+}
+.scrap-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.scrap-card img {
+  width: 100%; display: block;
+  border-radius: 16px 16px 0 0;
+}
+.scrap-card .scrap-body {
+  padding: 14px;
+}
+.scrap-card .scrap-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.scrap-card .scrap-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+.drop-zone {
+  border: 3px dashed var(--lavender-light);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  color: var(--text-light);
+  transition: all 0.3s;
+  margin-bottom: 20px;
+}
+.drop-zone.drag-over {
+  border-color: var(--lavender);
+  background: rgba(167,139,250,0.05);
+  transform: scale(1.01);
+}
+
+/* === NOTES === */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.note-card {
+  border-radius: 16px;
+  padding: 18px;
+  min-height: 160px;
+  position: relative;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  animation: popIn 0.35s ease-out both;
+}
+.note-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px) rotate(-0.5deg); }
+.note-colors {
+  --c1: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+  --c2: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+  --c3: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+  --c4: linear-gradient(135deg, #FCE4EC, #F8BBD0);
+  --c5: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+  --c6: linear-gradient(135deg, #E0F7FA, #B2EBF2);
+}
+.note-card:nth-child(6n+1) { background: var(--c1); }
+.note-card:nth-child(6n+2) { background: var(--c2); }
+.note-card:nth-child(6n+3) { background: var(--c3); }
+.note-card:nth-child(6n+4) { background: var(--c4); }
+.note-card:nth-child(6n+5) { background: var(--c5); }
+.note-card:nth-child(6n+6) { background: var(--c6); }
+.note-textarea {
+  width: 100%; height: 100px;
+  border: none; background: transparent;
+  font-family: 'Caveat', 'Noto Sans SC', cursive;
+  font-size: 1.1rem;
+  color: var(--text);
+  resize: none; outline: none;
+  line-height: 1.6;
+}
+.note-delete {
+  position: absolute; top: 8px; right: 8px;
+  width: 24px; height: 24px;
+  border-radius: 8px; border: none;
+  background: rgba(0,0,0,0.06);
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: all 0.2s;
+}
+.note-card:hover .note-delete { opacity: 1; }
+.note-delete:hover { background: var(--coral); color: white; }
+
+/* === BOTTOM BAR === */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  z-index: 50;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(24px) saturate(1.8);
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding: 10px 24px;
+}
+.bottom-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Music player */
+.player-section {
+  flex: 1; min-width: 300px;
+  display: flex; align-items: center; gap: 12px;
+}
+.player-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--coral), var(--peach));
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+  flex-shrink: 0;
+}
+.player-btn:hover { transform: scale(1.08); box-shadow: 0 4px 16px rgba(255,107,107,0.3); }
+.player-btn:active { transform: scale(0.95); }
+.player-info {
+  flex: 1; min-width: 0;
+}
+.player-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Quicksand', sans-serif;
+}
+.player-progress {
+  width: 100%; height: 4px;
+  border-radius: 2px;
+  background: rgba(0,0,0,0.06);
+  margin-top: 6px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.player-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--coral), var(--peach));
+  width: 0%;
+  transition: width 0.1s linear;
+}
+.player-time {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  margin-top: 2px;
+  font-family: 'Quicksand', sans-serif;
+}
+.player-vol {
+  width: 70px; height: 4px;
+  border-radius: 2px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(0,0,0,0.06);
+  outline: none;
+  cursor: pointer;
+}
+.player-vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--lavender);
+  cursor: pointer;
+}
+
+/* Pomodoro */
+.pomo-section {
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+.pomo-display {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  min-width: 65px;
+  text-align: center;
+}
+.pomo-display.working { color: var(--coral); }
+.pomo-display.resting { color: var(--turquoise); }
+.pomo-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: 'Quicksand', sans-serif;
+}
+.pomo-label.working { background: var(--coral-light); color: var(--coral); }
+.pomo-label.resting { background: var(--turquoise-light); color: var(--turquoise); }
+
+/* === MODAL === */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+.modal-content {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 560px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.15);
+  animation: popIn 0.35s ease-out;
+}
+.modal-close {
+  float: right;
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(0,0,0,0.04);
+  cursor: pointer;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: var(--coral); color: white; }
+
+/* === TOOLBAR === */
+.toolbar {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 640px) {
+  .nav-inner { flex-direction: column; gap: 10px; }
+  .tab-btn { padding: 7px 12px; font-size: 0.8rem; }
+  .scrap-grid { columns: 1; }
+  .bottom-inner { flex-direction: column; gap: 12px; }
+  .player-section { min-width: unset; width: 100%; }
+}
+
+/* === SELECT === */
+.select {
+  padding: 6px 12px;
+  border: 2px solid rgba(0,0,0,0.06);
+  border-radius: 10px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.82rem;
+  color: var(--text);
+  background: white;
+  outline: none;
+  cursor: pointer;
+}
+.select:focus { border-color: var(--lavender); }
+
+/* === EMPTY STATE === */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-light);
+}
+.empty-state .empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+.empty-state p {
+  font-size: 0.92rem;
+  font-family: 'Quicksand', sans-serif;
+}
+
+/* Playlist panel */
+.playlist-panel {
+  position: fixed; bottom: 72px; right: 24px;
+  width: 340px; max-height: 400px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.15);
+  z-index: 60;
+  overflow: hidden;
+  animation: popIn 0.3s ease-out;
+}
+.playlist-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  font-weight: 700;
+  font-family: 'Quicksand', sans-serif;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.playlist-body {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 8px;
+}
+.playlist-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.85rem;
+}
+.playlist-item:hover { background: rgba(0,0,0,0.03); }
+.playlist-item.active { background: var(--coral-light); color: var(--coral); font-weight: 600; }
+.playlist-item .pl-remove {
+  margin-left: auto;
+  opacity: 0;
+  width: 24px; height: 24px;
+  border: none; background: transparent;
+  cursor: pointer; color: var(--text-light);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.playlist-item:hover .pl-remove { opacity: 1; }
+.playlist-item .pl-remove:hover { background: var(--coral-light); color: var(--coral); }
+
+/* === SYNC INDICATOR === */
+.sync-status {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.75rem; font-weight: 600;
+  font-family: 'Quicksand', sans-serif;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+.sync-status.connected { background: var(--mint-light); color: #059669; }
+.sync-status.disconnected { background: rgba(0,0,0,0.04); color: var(--text-light); }
+.sync-status.syncing { background: var(--sky-light); color: #0284C7; animation: shimmer 1.5s infinite; background-size: 200% 100%; background-image: linear-gradient(90deg, var(--sky-light), white, var(--sky-light)); }
+.sync-status.error { background: var(--coral-light); color: #DC2626; }
+.sync-dot { width: 7px; height: 7px; border-radius: 50%; }
+.sync-dot.on { background: #10B981; animation: pulse-ring 2s infinite; }
+.sync-dot.off { background: #CBD5E1; }
+
+.sync-config-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 2px dashed rgba(0,0,0,0.06);
+}
+.sync-config-section h4 {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sync-field { margin-bottom: 12px; }
+.sync-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-light);
+}
+.sync-actions {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 16px;
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div class="splash" id="splashScreen" onclick="dismissSplash()">
+  <div class="splash-bg-circles">
+    <div class="splash-circle"></div>
+    <div class="splash-circle"></div>
+    <div class="splash-circle"></div>
+    <div class="splash-circle"></div>
+    <div class="splash-circle"></div>
+  </div>
+  <div class="splash-content">
+    <div class="splash-icon">✦</div>
+    <div class="splash-title">我的工作站</div>
+    <div class="splash-date" id="splashDate"></div>
+    <div class="splash-sub">记录每一天，收藏每一刻</div>
+    <div class="splash-features">
+      <div class="splash-feat">📝 备忘录</div>
+      <div class="splash-feat">📅 日历回顾</div>
+      <div class="splash-feat">📎 剪报收藏</div>
+      <div class="splash-feat">🎵 音乐播放</div>
+    </div>
+    <button class="splash-enter" onclick="event.stopPropagation();dismissSplash()">开始今天的旅程</button>
+    <div class="splash-hint">点击任意位置进入</div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="brand-icon">✦</div>
+      我的工作站
+    </div>
+    <div class="tab-bar" id="tabBar">
+      <button class="tab-btn active" data-tab="memo">📝 备忘录</button>
+      <button class="tab-btn" data-tab="calendar">📅 日历</button>
+      <button class="tab-btn" data-tab="scrapbook">📎 剪报</button>
+      <button class="tab-btn" data-tab="notes">🗒️ 便签</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="sync-status disconnected" id="syncStatus"><span class="sync-dot off" id="syncDot"></span> 未连接</span>
+      <span class="nav-date font-handwrite" id="navDate"></span>
+      <button class="btn btn-sm btn-ghost" onclick="showDataModal()" title="数据管理">⚙️</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+  <!-- MEMO TAB -->
+  <div class="tab-panel active" id="panel-memo">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="toolbar">
+        <input class="input" id="memoInput" placeholder="今天要做什么..." style="flex:1;" onkeydown="if(event.key==='Enter')addMemo()">
+        <select class="select" id="memoPriority">
+          <option value="medium">⬤ 普通</option>
+          <option value="high">🔴 重要</option>
+          <option value="low">🟢 不急</option>
+        </select>
+        <button class="btn btn-coral" onclick="addMemo()">添加</button>
+      </div>
+    </div>
+    <div id="memoList"></div>
+    <div id="memoEmpty" class="empty-state" style="display:none;">
+      <div class="empty-icon">📋</div>
+      <p>今天还没有待办事项，添加一个吧！</p>
+    </div>
+  </div>
+
+  <!-- CALENDAR TAB -->
+  <div class="tab-panel" id="panel-calendar">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <button class="btn btn-sm btn-ghost" onclick="calNav(-1)">◀</button>
+        <h2 class="font-display" style="font-size:1.2rem;font-weight:700;" id="calTitle"></h2>
+        <button class="btn btn-sm btn-ghost" onclick="calNav(1)">▶</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div id="calDetail" style="margin-top:16px;display:none;"></div>
+  </div>
+
+  <!-- SCRAPBOOK TAB -->
+  <div class="tab-panel" id="panel-scrapbook">
+    <div class="drop-zone" id="dropZone">
+      <div style="font-size:2rem;margin-bottom:8px;">📎</div>
+      <p style="font-family:'Quicksand',sans-serif;font-weight:600;">拖拽图片到这里，或按 Ctrl+V 粘贴内容</p>
+      <p style="font-size:0.8rem;margin-top:6px;">支持图片和文字</p>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+        <button class="btn btn-sm btn-lavender" onclick="addTextClip()">✏️ 添加文字</button>
+        <button class="btn btn-sm btn-ghost" onclick="document.getElementById('scrapFileInput').click()">📁 选择图片</button>
+      </div>
+      <input type="file" id="scrapFileInput" accept="image/*" multiple style="display:none;" onchange="handleScrapFiles(this.files)">
+    </div>
+    <div class="scrap-grid" id="scrapGrid"></div>
+    <div id="scrapEmpty" class="empty-state" style="display:none;">
+      <div class="empty-icon">✂️</div>
+      <p>还没有剪报，粘贴或拖拽内容开始收集吧！</p>
+    </div>
+  </div>
+
+  <!-- NOTES TAB -->
+  <div class="tab-panel" id="panel-notes">
+    <div style="margin-bottom:16px;">
+      <button class="btn btn-sunshine" onclick="addNote()">✏️ 新建便签</button>
+    </div>
+    <div class="notes-grid" id="notesGrid"></div>
+    <div id="notesEmpty" class="empty-state" style="display:none;">
+      <div class="empty-icon">🗒️</div>
+      <p>还没有便签，创建一个记下你的想法吧！</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <!-- Music Player -->
+    <div class="player-section">
+      <button class="player-btn" id="playBtn" onclick="togglePlay()" title="播放/暂停">▶</button>
+      <div class="player-info">
+        <div class="player-title" id="playerTitle">未选择音乐</div>
+        <div class="player-progress" id="progressBar" onclick="seekAudio(event)">
+          <div class="player-progress-fill" id="progressFill"></div>
+        </div>
+        <div class="player-time" id="playerTime">0:00 / 0:00</div>
+      </div>
+      <input type="range" class="player-vol" id="volSlider" min="0" max="100" value="80" oninput="setVolume(this.value)">
+      <button class="btn btn-sm btn-ghost" onclick="togglePlaylist()" title="播放列表">🎵</button>
+      <button class="btn btn-sm btn-ghost" onclick="showMusicAdd()" title="添加音乐">➕</button>
+    </div>
+    <!-- Pomodoro -->
+    <div class="pomo-section">
+      <span class="pomo-label working" id="pomoLabel">专注</span>
+      <span class="pomo-display working" id="pomoDisplay">25:00</span>
+      <button class="btn btn-sm btn-turquoise" id="pomoBtn" onclick="togglePomo()">开始</button>
+      <button class="btn btn-sm btn-ghost" onclick="resetPomo()">重置</button>
+    </div>
+  </div>
+</div>
+
+<!-- PLAYLIST PANEL (hidden) -->
+<div id="playlistPanel" style="display:none;"></div>
+
+<!-- AUDIO -->
+<audio id="audioEl"></audio>
+
+<!-- JAVASCRIPT -->
+<script>
+/* ============================
+   DATABASE LAYER
+   ============================ */
+const DB_NAME = 'MyDashboardDB';
+const DB_VER = 2;
+let db = null;
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = (e) => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('memos')) {
+        const s = d.createObjectStore('memos', { keyPath: 'id' });
+        s.createIndex('date', 'date', { unique: false });
+      }
+      if (!d.objectStoreNames.contains('scrapbook')) {
+        const s = d.createObjectStore('scrapbook', { keyPath: 'id' });
+        s.createIndex('date', 'date', { unique: false });
+      }
+      if (!d.objectStoreNames.contains('notes')) {
+        d.createObjectStore('notes', { keyPath: 'id' });
+      }
+      if (!d.objectStoreNames.contains('playlist')) {
+        d.createObjectStore('playlist', { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+    req.onerror = (e) => reject(e);
+  });
+}
+
+function dbAdd(store, data) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).add(data);
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e);
+  });
+}
+
+function dbPut(store, data) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).put(data);
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e);
+  });
+}
+
+function dbDelete(store, id) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e);
+  });
+}
+
+function dbGetAll(store) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readonly');
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = (e) => reject(e);
+  });
+}
+
+function dbGetByIndex(store, indexName, value) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readonly');
+    const idx = tx.objectStore(store).index(indexName);
+    const req = idx.getAll(value);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = (e) => reject(e);
+  });
+}
+
+function dbClear(store) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = (e) => reject(e);
+  });
+}
+
+/* ============================
+   UTILITY
+   ============================ */
+const today = () => new Date().toISOString().slice(0, 10);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const fmtTime = (s) => { const m = Math.floor(s/60); return m + ':' + String(Math.floor(s%60)).padStart(2,'0'); };
+
+function escHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+/* ============================
+   TABS
+   ============================ */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============================
+   DATE DISPLAY
+   ============================ */
+function updateNavDate() {
+  const d = new Date();
+  const days = ['日','一','二','三','四','五','六'];
+  document.getElementById('navDate').textContent =
+    `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${days[d.getDay()]}`;
+}
+updateNavDate();
+
+/* ============================
+   MEMO MODULE
+   ============================ */
+async function renderMemos() {
+  const memos = await dbGetByIndex('memos', 'date', today());
+  memos.sort((a,b) => {
+    const po = {high:0, medium:1, low:2};
+    if (a.completed !== b.completed) return a.completed ? 1 : -1;
+    return (po[a.priority]||1) - (po[b.priority]||1);
+  });
+  const list = document.getElementById('memoList');
+  const empty = document.getElementById('memoEmpty');
+  if (memos.length === 0) {
+    list.innerHTML = '';
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+  list.innerHTML = memos.map((m, i) => `
+    <div class="memo-item ${m.completed ? 'completed' : ''}" style="animation-delay:${i*0.04}s">
+      <div class="memo-check ${m.completed ? 'checked' : ''}" onclick="toggleMemo('${m.id}')">
+        ${m.completed ? '✓' : ''}
+      </div>
+      <span class="priority-badge priority-${m.priority}">${{high:'重要',medium:'普通',low:'不急'}[m.priority]}</span>
+      <span class="memo-text">${escHtml(m.text)}</span>
+      <button class="memo-delete" onclick="deleteMemo('${m.id}')">✕</button>
+    </div>
+  `).join('');
+}
+
+async function addMemo() {
+  const input = document.getElementById('memoInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const priority = document.getElementById('memoPriority').value;
+  await dbAdd('memos', { id: uid(), text, priority, completed: false, date: today(), createdAt: Date.now() });
+  input.value = '';
+  renderMemos();
+  triggerAutoSync();
+}
+
+async function toggleMemo(id) {
+  const all = await dbGetByIndex('memos', 'date', today());
+  const m = all.find(x => x.id === id);
+  if (m) { m.completed = !m.completed; await dbPut('memos', m); renderMemos(); triggerAutoSync(); }
+}
+
+async function deleteMemo(id) {
+  await dbDelete('memos', id);
+  renderMemos();
+  triggerAutoSync();
+}
+
+/* ============================
+   CALENDAR MODULE
+   ============================ */
+let calYear, calMonth;
+{
+  const d = new Date();
+  calYear = d.getFullYear();
+  calMonth = d.getMonth();
+}
+
+function calNav(dir) {
+  calMonth += dir;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+}
+
+async function renderCalendar() {
+  const title = document.getElementById('calTitle');
+  title.textContent = `${calYear}年 ${calMonth+1}月`;
+
+  const allMemos = await dbGetAll('memos');
+  const allScraps = await dbGetAll('scrapbook');
+  const memoDates = new Set(allMemos.map(m => m.date));
+  const scrapDates = new Set(allScraps.map(s => s.date));
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const prevDays = new Date(calYear, calMonth, 0).getDate();
+  const todayStr = today();
+
+  const headers = ['日','一','二','三','四','五','六'];
+  let html = headers.map(h => `<div class="cal-header">${h}</div>`).join('');
+
+  for (let i = 0; i < firstDay; i++) {
+    const d = prevDays - firstDay + 1 + i;
+    html += `<div class="cal-day other-month">${d}</div>`;
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = ds === todayStr;
+    let dots = '';
+    const hasMemo = memoDates.has(ds);
+    const hasScrap = scrapDates.has(ds);
+    if (hasMemo || hasScrap) {
+      dots = '<div class="cal-dots">';
+      if (hasMemo) dots += '<div class="cal-dot" style="background:var(--coral)"></div>';
+      if (hasScrap) dots += '<div class="cal-dot" style="background:var(--lavender)"></div>';
+      dots += '</div>';
+    }
+    html += `<div class="cal-day ${isToday?'today':''}" onclick="showDayDetail('${ds}')">${d}${dots}</div>`;
+  }
+  const totalCells = firstDay + daysInMonth;
+  const remaining = (7 - totalCells % 7) % 7;
+  for (let i = 1; i <= remaining; i++) {
+    html += `<div class="cal-day other-month">${i}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+}
+
+async function showDayDetail(dateStr) {
+  document.querySelectorAll('.cal-day.selected').forEach(el => el.classList.remove('selected'));
+  event && event.target && event.target.closest('.cal-day')?.classList.add('selected');
+
+  const memos = await dbGetByIndex('memos', 'date', dateStr);
+  const scraps = await dbGetByIndex('scrapbook', 'date', dateStr);
+  const div = document.getElementById('calDetail');
+
+  if (memos.length === 0 && scraps.length === 0) {
+    div.style.display = 'none';
+    return;
+  }
+  div.style.display = '';
+  let html = `<div class="card anim-fade-up"><h3 class="font-display" style="font-weight:700;margin-bottom:16px;">📌 ${dateStr}</h3>`;
+  if (memos.length > 0) {
+    html += '<div style="margin-bottom:16px;"><h4 style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px;">备忘录</h4>';
+    memos.forEach(m => {
+      html += `<div style="padding:6px 0;display:flex;align-items:center;gap:8px;">
+        <span class="priority-badge priority-${m.priority}">${{high:'重要',medium:'普通',low:'不急'}[m.priority]}</span>
+        <span style="${m.completed?'text-decoration:line-through;opacity:0.5;':''}">${escHtml(m.text)}</span>
+      </div>`;
+    });
+    html += '</div>';
+  }
+  if (scraps.length > 0) {
+    html += '<div><h4 style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px;">剪报</h4>';
+    scraps.forEach(s => {
+      if (s.type === 'image') {
+        html += `<img src="${s.data}" style="max-width:200px;border-radius:12px;margin:4px 0;">`;
+      } else {
+        html += `<div style="padding:8px 12px;background:rgba(0,0,0,0.02);border-radius:10px;margin:4px 0;font-size:0.88rem;">${escHtml(s.data)}</div>`;
+      }
+    });
+    html += '</div>';
+  }
+  html += '</div>';
+  div.innerHTML = html;
+}
+
+/* ============================
+   SCRAPBOOK MODULE
+   ============================ */
+async function renderScrapbook() {
+  const scraps = await dbGetAll('scrapbook');
+  scraps.sort((a, b) => b.createdAt - a.createdAt);
+  const grid = document.getElementById('scrapGrid');
+  const empty = document.getElementById('scrapEmpty');
+  if (scraps.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = scraps.map((s, i) => {
+    const time = new Date(s.createdAt).toLocaleString('zh-CN');
+    let content = '';
+    if (s.type === 'image') {
+      content = `<img src="${s.data}" loading="lazy">`;
+    }
+    const textContent = s.type === 'text' ? `<div class="scrap-text">${escHtml(s.data)}</div>` : '';
+    return `<div class="scrap-card" style="animation-delay:${i*0.05}s">
+      ${content}
+      <div class="scrap-body">
+        ${textContent}
+        <div class="scrap-meta">
+          <span>${time}</span>
+          <button class="btn btn-sm" style="background:var(--coral-light);color:var(--coral);padding:3px 10px;" onclick="deleteScrap('${s.id}')">删除</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function addScrapItem(type, data) {
+  await dbAdd('scrapbook', { id: uid(), type, data, date: today(), createdAt: Date.now() });
+  renderScrapbook();
+  triggerAutoSync();
+}
+
+function addTextClip() {
+  const text = prompt('输入要保存的文字：');
+  if (text && text.trim()) addScrapItem('text', text.trim());
+}
+
+async function deleteScrap(id) {
+  await dbDelete('scrapbook', id);
+  renderScrapbook();
+  triggerAutoSync();
+}
+
+function handleScrapFiles(files) {
+  Array.from(files).forEach(f => {
+    if (!f.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (e) => addScrapItem('image', e.target.result);
+    reader.readAsDataURL(f);
+  });
+}
+
+// Drag & drop
+const dropZone = document.getElementById('dropZone');
+dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  if (e.dataTransfer.files.length) handleScrapFiles(e.dataTransfer.files);
+});
+
+// Paste handler (global)
+document.addEventListener('paste', (e) => {
+  const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab;
+  if (activeTab !== 'scrapbook') return;
+  const items = e.clipboardData.items;
+  for (const item of items) {
+    if (item.type.startsWith('image/')) {
+      const blob = item.getAsFile();
+      const reader = new FileReader();
+      reader.onload = (ev) => addScrapItem('image', ev.target.result);
+      reader.readAsDataURL(blob);
+    } else if (item.type === 'text/plain') {
+      item.getAsString((text) => {
+        if (text.trim()) addScrapItem('text', text.trim());
+      });
+    }
+  }
+});
+
+/* ============================
+   NOTES MODULE
+   ============================ */
+async function renderNotes() {
+  const notes = await dbGetAll('notes');
+  notes.sort((a, b) => b.createdAt - a.createdAt);
+  const grid = document.getElementById('notesGrid');
+  const empty = document.getElementById('notesEmpty');
+  if (notes.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = notes.map((n, i) => `
+    <div class="note-card" style="animation-delay:${i*0.04}s">
+      <button class="note-delete" onclick="deleteNote('${n.id}')">✕</button>
+      <textarea class="note-textarea" placeholder="写点什么..." onblur="saveNote('${n.id}', this.value)">${escHtml(n.text||'')}</textarea>
+      <div style="font-size:0.7rem;color:var(--text-light);margin-top:4px;font-family:'Quicksand',sans-serif;">
+        ${new Date(n.createdAt).toLocaleDateString('zh-CN')}
+      </div>
+    </div>
+  `).join('');
+}
+
+async function addNote() {
+  await dbAdd('notes', { id: uid(), text: '', createdAt: Date.now() });
+  renderNotes();
+  triggerAutoSync();
+}
+
+async function saveNote(id, text) {
+  const notes = await dbGetAll('notes');
+  const n = notes.find(x => x.id === id);
+  if (n) { n.text = text; n.updatedAt = Date.now(); await dbPut('notes', n); triggerAutoSync(); }
+}
+
+async function deleteNote(id) {
+  await dbDelete('notes', id);
+  renderNotes();
+  triggerAutoSync();
+}
+
+/* ============================
+   MUSIC PLAYER
+   ============================ */
+const audioEl = document.getElementById('audioEl');
+let playlist = [];
+let currentTrackIndex = -1;
+let playlistVisible = false;
+
+audioEl.volume = 0.8;
+audioEl.addEventListener('timeupdate', updatePlayerUI);
+audioEl.addEventListener('ended', () => { playNext(); });
+
+function updatePlayerUI() {
+  const fill = document.getElementById('progressFill');
+  const timeEl = document.getElementById('playerTime');
+  if (audioEl.duration) {
+    fill.style.width = (audioEl.currentTime / audioEl.duration * 100) + '%';
+    timeEl.textContent = fmtTime(audioEl.currentTime) + ' / ' + fmtTime(audioEl.duration);
+  }
+}
+
+function togglePlay() {
+  if (!audioEl.src || audioEl.src === location.href) return;
+  if (audioEl.paused) {
+    audioEl.play();
+    document.getElementById('playBtn').textContent = '⏸';
+  } else {
+    audioEl.pause();
+    document.getElementById('playBtn').textContent = '▶';
+  }
+}
+
+function seekAudio(e) {
+  if (!audioEl.duration) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  audioEl.currentTime = pct * audioEl.duration;
+}
+
+function setVolume(v) {
+  audioEl.volume = v / 100;
+}
+
+function loadTrack(index) {
+  if (index < 0 || index >= playlist.length) return;
+  currentTrackIndex = index;
+  const track = playlist[index];
+  document.getElementById('playerTitle').textContent = track.name;
+  if (track.type === 'url') {
+    audioEl.src = track.src;
+  } else if (track.type === 'file') {
+    audioEl.src = track.src;
+  }
+  audioEl.play();
+  document.getElementById('playBtn').textContent = '⏸';
+  renderPlaylistPanel();
+  savePlaylist();
+}
+
+function playNext() {
+  if (playlist.length === 0) return;
+  loadTrack((currentTrackIndex + 1) % playlist.length);
+}
+
+async function addToPlaylist(name, src, type) {
+  const item = { id: uid(), name, src, type };
+  playlist.push(item);
+  await dbAdd('playlist', item);
+  if (playlist.length === 1) loadTrack(0);
+  renderPlaylistPanel();
+}
+
+async function removeFromPlaylist(id) {
+  playlist = playlist.filter(p => p.id !== id);
+  await dbDelete('playlist', id);
+  renderPlaylistPanel();
+}
+
+async function savePlaylist() {
+  // Playlist is saved per-item via dbAdd, no extra save needed
+}
+
+async function loadPlaylistFromDB() {
+  playlist = await dbGetAll('playlist');
+}
+
+function showMusicAdd() {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+  overlay.innerHTML = `
+    <div class="modal-content">
+      <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</button>
+      <h3 class="font-display" style="font-weight:700;margin-bottom:20px;">🎵 添加音乐</h3>
+      <div style="margin-bottom:20px;">
+        <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:6px;">从本地选择音频文件</label>
+        <input type="file" accept="audio/*" multiple id="musicFileInput" style="font-size:0.85rem;">
+      </div>
+      <div>
+        <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:6px;">或输入网络音频链接</label>
+        <div style="display:flex;gap:8px;">
+          <input class="input" id="musicUrlInput" placeholder="https://example.com/song.mp3" style="flex:1;">
+          <button class="btn btn-turquoise" onclick="addMusicUrl()">添加</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  overlay.querySelector('#musicFileInput').addEventListener('change', function(e) {
+    Array.from(e.target.files).forEach(f => {
+      const url = URL.createObjectURL(f);
+      addToPlaylist(f.name, url, 'file');
+    });
+    overlay.remove();
+  });
+}
+
+function addMusicUrl() {
+  const input = document.querySelector('#musicUrlInput');
+  const url = input?.value.trim();
+  if (!url) return;
+  const name = url.split('/').pop().split('?')[0] || '网络音频';
+  addToPlaylist(name, url, 'url');
+  input.closest('.modal-overlay')?.remove();
+}
+
+function togglePlaylist() {
+  playlistVisible = !playlistVisible;
+  const panel = document.getElementById('playlistPanel');
+  if (playlistVisible) {
+    renderPlaylistPanel();
+    panel.style.display = '';
+  } else {
+    panel.style.display = 'none';
+  }
+}
+
+function renderPlaylistPanel() {
+  const panel = document.getElementById('playlistPanel');
+  if (!playlistVisible) return;
+  let html = `<div class="playlist-panel">
+    <div class="playlist-header">
+      <span>🎵 播放列表 (${playlist.length})</span>
+      <button class="btn btn-sm btn-ghost" onclick="togglePlaylist()">✕</button>
+    </div>
+    <div class="playlist-body">`;
+  if (playlist.length === 0) {
+    html += '<div style="padding:24px;text-align:center;color:var(--text-light);font-size:0.85rem;">暂无音乐</div>';
+  } else {
+    playlist.forEach((t, i) => {
+      html += `<div class="playlist-item ${i===currentTrackIndex?'active':''}" onclick="loadTrack(${i})">
+        <span>${i===currentTrackIndex?'🔊':'🎵'}</span>
+        <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(t.name)}</span>
+        <button class="pl-remove" onclick="event.stopPropagation();removeFromPlaylist('${t.id}')">✕</button>
+      </div>`;
+    });
+  }
+  html += '</div></div>';
+  panel.innerHTML = html;
+  panel.style.display = '';
+}
+
+/* ============================
+   POMODORO TIMER
+   ============================ */
+let pomoState = 'idle'; // idle | working | resting
+let pomoTime = 25 * 60;
+let pomoInterval = null;
+
+function updatePomoUI() {
+  const display = document.getElementById('pomoDisplay');
+  const label = document.getElementById('pomoLabel');
+  const btn = document.getElementById('pomoBtn');
+  display.textContent = fmtTime(pomoTime);
+  if (pomoState === 'working') {
+    display.className = 'pomo-display working';
+    label.className = 'pomo-label working';
+    label.textContent = '专注';
+    btn.textContent = '暂停';
+  } else if (pomoState === 'resting') {
+    display.className = 'pomo-display resting';
+    label.className = 'pomo-label resting';
+    label.textContent = '休息';
+    btn.textContent = '暂停';
+  } else {
+    display.className = 'pomo-display working';
+    label.className = 'pomo-label working';
+    label.textContent = '专注';
+    btn.textContent = '开始';
+  }
+}
+
+function togglePomo() {
+  if (pomoInterval) {
+    clearInterval(pomoInterval);
+    pomoInterval = null;
+    document.getElementById('pomoBtn').textContent = '继续';
+    return;
+  }
+  if (pomoState === 'idle') pomoState = 'working';
+  pomoInterval = setInterval(() => {
+    pomoTime--;
+    if (pomoTime <= 0) {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      if (pomoState === 'working') {
+        pomoState = 'resting';
+        pomoTime = 5 * 60;
+        try { new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdW+Jk5iFaVtfbXiHj4+Hd2tnZ3OBiYqFfnVvc3uFh4WDf3x6fIGDg4KBfn5+f4GCgoKBgIB/f4CAgYGBgICAf3+AgIGBgYCAgH9/gICBgA==').play(); } catch(e){}
+        alert(pomoState === 'resting' ? '休息时间到！放松一下吧 🎉' : '');
+      } else {
+        pomoState = 'idle';
+        pomoTime = 25 * 60;
+        alert('休息结束！准备好继续了吗？💪');
+      }
+    }
+    updatePomoUI();
+  }, 1000);
+  updatePomoUI();
+}
+
+function resetPomo() {
+  clearInterval(pomoInterval);
+  pomoInterval = null;
+  pomoState = 'idle';
+  pomoTime = 25 * 60;
+  updatePomoUI();
+}
+
+updatePomoUI();
+
+/* ============================
+   DATA EXPORT / IMPORT
+   ============================ */
+function showDataModal() {
+  const cfg = getSyncConfig();
+  const isGist = cfg.mode === 'gist';
+  const isServer = cfg.mode === 'server';
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+  overlay.innerHTML = `
+    <div class="modal-content">
+      <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</button>
+      <h3 class="font-display" style="font-weight:700;margin-bottom:20px;">⚙️ 数据管理</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-turquoise" onclick="exportData()">📤 导出数据</button>
+        <button class="btn btn-lavender" onclick="document.getElementById('importFileInput').click()">📥 导入数据</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importData(this.files[0])">
+      </div>
+      <p style="margin-top:16px;font-size:0.8rem;color:var(--text-light);">导出为 JSON 文件，可在其他浏览器恢复数据。</p>
+
+      <div class="sync-config-section">
+        <h4>☁️ 云同步设置</h4>
+        <div class="sync-field">
+          <label>同步方式</label>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <button class="btn btn-sm ${isGist ? 'btn-coral' : 'btn-ghost'}" id="modeGistBtn" onclick="switchSyncMode('gist')">GitHub Gist</button>
+            <button class="btn btn-sm ${isServer ? 'btn-coral' : 'btn-ghost'}" id="modeServerBtn" onclick="switchSyncMode('server')">自建服务器</button>
+          </div>
+        </div>
+
+        <!-- GitHub Gist Mode -->
+        <div id="gistConfig" style="display:${isGist || !isServer ? '' : 'none'};">
+          <p style="font-size:0.82rem;color:var(--text-light);margin:12px 0;">
+            使用 GitHub 私密 Gist 存储数据，免费且无需自建服务器。
+            <a href="https://github.com/settings/tokens/new?scopes=gist&description=MyDashboard" target="_blank" style="color:var(--lavender);text-decoration:underline;">点此创建 Token</a>（仅勾选 gist 权限）
+          </p>
+          <div class="sync-field">
+            <label>GitHub Personal Access Token</label>
+            <input class="input" id="gistTokenInput" type="password" placeholder="ghp_xxxxxxxxxxxx" value="${escHtml(cfg.gistToken || '')}">
+          </div>
+          <div class="sync-field">
+            <label>Gist ID（首次留空会自动创建）</label>
+            <input class="input" id="gistIdInput" placeholder="自动生成，或填入已有 Gist ID" value="${escHtml(cfg.gistId || '')}">
+          </div>
+        </div>
+
+        <!-- Server Mode -->
+        <div id="serverConfig" style="display:${isServer ? '' : 'none'};">
+          <p style="font-size:0.82rem;color:var(--text-light);margin:12px 0;">
+            连接你自己的同步服务器。部署方法见 server 文件夹。
+          </p>
+          <div class="sync-field">
+            <label>服务器地址</label>
+            <input class="input" id="syncUrlInput" placeholder="http://你的服务器IP:3456" value="${escHtml(cfg.url || '')}">
+          </div>
+          <div class="sync-field">
+            <label>认证 Token</label>
+            <input class="input" id="syncTokenInput" type="password" placeholder="你的 Token" value="${escHtml(cfg.token || '')}">
+          </div>
+        </div>
+
+        <div class="sync-field" style="margin-top:12px;">
+          <label style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="syncAutoCheck" ${cfg.autoSync ? 'checked' : ''}>
+            自动同步（每次数据变更后自动同步到云端）
+          </label>
+        </div>
+        <div class="sync-actions">
+          <button class="btn btn-sky" style="background:var(--sky);color:white;" onclick="saveSyncConfig()">💾 保存配置</button>
+          <button class="btn btn-turquoise" onclick="testSyncConnection()">🔗 测试连接</button>
+          <button class="btn btn-coral" onclick="doSync()">🔄 立即同步</button>
+          <button class="btn btn-lavender" onclick="pullFromCloud()">⬇️ 从云端拉取</button>
+          <button class="btn btn-sunshine" onclick="pushToCloud()">⬆️ 推送到云端</button>
+        </div>
+        <div id="syncLog" style="margin-top:14px;font-size:0.8rem;color:var(--text-light);min-height:20px;"></div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+function switchSyncMode(mode) {
+  document.getElementById('gistConfig').style.display = mode === 'gist' ? '' : 'none';
+  document.getElementById('serverConfig').style.display = mode === 'server' ? '' : 'none';
+  document.getElementById('modeGistBtn').className = 'btn btn-sm ' + (mode === 'gist' ? 'btn-coral' : 'btn-ghost');
+  document.getElementById('modeServerBtn').className = 'btn btn-sm ' + (mode === 'server' ? 'btn-coral' : 'btn-ghost');
+  // Store temporarily
+  document.getElementById('modeGistBtn').dataset.active = mode === 'gist' ? '1' : '';
+  document.getElementById('modeServerBtn').dataset.active = mode === 'server' ? '1' : '';
+}
+
+async function exportData() {
+  const data = {
+    memos: await dbGetAll('memos'),
+    scrapbook: await dbGetAll('scrapbook'),
+    notes: await dbGetAll('notes'),
+    playlist: await dbGetAll('playlist'),
+    exportedAt: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `dashboard-backup-${today()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function importData(file) {
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if (!confirm('导入将覆盖现有所有数据，确定继续吗？')) return;
+    const stores = ['memos', 'scrapbook', 'notes', 'playlist'];
+    for (const s of stores) {
+      await dbClear(s);
+      if (data[s]) {
+        for (const item of data[s]) await dbAdd(s, item);
+      }
+    }
+    alert('导入成功！');
+    location.reload();
+  } catch (e) {
+    alert('导入失败：' + e.message);
+  }
+}
+
+/* ============================
+   CLOUD SYNC MODULE
+   ============================ */
+function getSyncConfig() {
+  try { return JSON.parse(localStorage.getItem('syncConfig') || '{}'); }
+  catch { return {}; }
+}
+
+function saveSyncConfig() {
+  const modeIsGist = document.getElementById('modeGistBtn')?.className.includes('btn-coral');
+  const mode = modeIsGist ? 'gist' : 'server';
+  const cfg = {
+    mode,
+    autoSync: document.getElementById('syncAutoCheck')?.checked || false,
+    // Gist fields
+    gistToken: document.getElementById('gistTokenInput')?.value.trim() || '',
+    gistId: document.getElementById('gistIdInput')?.value.trim() || '',
+    // Server fields
+    url: document.getElementById('syncUrlInput')?.value.trim().replace(/\/+$/, '') || '',
+    token: document.getElementById('syncTokenInput')?.value.trim() || '',
+  };
+  localStorage.setItem('syncConfig', JSON.stringify(cfg));
+  updateSyncStatus();
+  syncLog('配置已保存');
+}
+
+function syncLog(msg) {
+  const el = document.getElementById('syncLog');
+  if (el) el.textContent = `[${new Date().toLocaleTimeString('zh-CN')}] ${msg}`;
+}
+
+function updateSyncStatus(state, text) {
+  const statusEl = document.getElementById('syncStatus');
+  if (!statusEl) return;
+  const cfg = getSyncConfig();
+  const configured = cfg.mode === 'gist' ? (cfg.gistToken) : (cfg.url && cfg.token);
+
+  if (state === 'syncing') {
+    statusEl.className = 'sync-status syncing';
+    statusEl.innerHTML = '<span class="sync-dot on" id="syncDot"></span> 同步中...';
+  } else if (state === 'error') {
+    statusEl.className = 'sync-status error';
+    statusEl.innerHTML = '<span class="sync-dot off" id="syncDot"></span> ' + (text || '同步失败');
+  } else if (configured) {
+    statusEl.className = 'sync-status connected';
+    const label = cfg.mode === 'gist' ? 'Gist' : '服务器';
+    statusEl.innerHTML = '<span class="sync-dot on" id="syncDot"></span> ' + (text || label + ' 已连接');
+  } else {
+    statusEl.className = 'sync-status disconnected';
+    statusEl.innerHTML = '<span class="sync-dot off" id="syncDot"></span> 未连接';
+  }
+}
+
+// ---- GitHub Gist API ----
+async function gistFetch(method, url, body) {
+  const cfg = getSyncConfig();
+  const opts = {
+    method,
+    headers: {
+      'Authorization': 'Bearer ' + cfg.gistToken,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    }
+  };
+  if (body) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  }
+  const res = await fetch(url, opts);
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || 'GitHub API ' + res.status);
+  }
+  return res.json();
+}
+
+async function gistCreateOrUpdate(data) {
+  const cfg = getSyncConfig();
+  const fileContent = JSON.stringify(data, null, 2);
+  const payload = {
+    description: '我的工作站 - 数据同步',
+    files: { 'dashboard-data.json': { content: fileContent } }
+  };
+
+  if (cfg.gistId) {
+    // Update existing Gist
+    return await gistFetch('PATCH', 'https://api.github.com/gists/' + cfg.gistId, payload);
+  } else {
+    // Create new private Gist
+    payload.public = false;
+    const result = await gistFetch('POST', 'https://api.github.com/gists', payload);
+    // Save the new Gist ID
+    cfg.gistId = result.id;
+    localStorage.setItem('syncConfig', JSON.stringify(cfg));
+    // Update UI if open
+    const idInput = document.getElementById('gistIdInput');
+    if (idInput) idInput.value = result.id;
+    return result;
+  }
+}
+
+async function gistRead() {
+  const cfg = getSyncConfig();
+  if (!cfg.gistId) return null;
+  const result = await gistFetch('GET', 'https://api.github.com/gists/' + cfg.gistId);
+  const file = result.files['dashboard-data.json'];
+  if (!file) throw new Error('Gist 中未找到数据文件');
+  return JSON.parse(file.content);
+}
+
+// ---- Server API (unchanged) ----
+async function serverFetch(endpoint, options = {}) {
+  const cfg = getSyncConfig();
+  if (!cfg.url || !cfg.token) throw new Error('未配置同步服务器');
+  const url = cfg.url + endpoint;
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + cfg.token,
+      ...(options.headers || {})
+    }
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'HTTP ' + res.status);
+  }
+  return res.json();
+}
+
+// ---- Unified sync operations ----
+async function testSyncConnection() {
+  syncLog('正在测试连接...');
+  const cfg = getSyncConfig();
+  try {
+    if (cfg.mode === 'gist') {
+      if (!cfg.gistToken) { syncLog('请先填写 GitHub Token'); return; }
+      // Test token by fetching user info
+      await gistFetch('GET', 'https://api.github.com/user');
+      if (cfg.gistId) {
+        await gistFetch('GET', 'https://api.github.com/gists/' + cfg.gistId);
+        syncLog('连接成功！GitHub 认证通过，Gist 可访问。');
+      } else {
+        syncLog('连接成功！GitHub 认证通过。首次同步时会自动创建 Gist。');
+      }
+      updateSyncStatus('connected', 'Gist 已连接');
+    } else {
+      if (!cfg.url) { syncLog('请先填写服务器地址'); return; }
+      const res = await fetch(cfg.url + '/api/ping');
+      const data = await res.json();
+      if (data.status === 'ok') {
+        await serverFetch('/api/data');
+        syncLog('连接成功！服务器运行正常，认证通过。');
+        updateSyncStatus('connected', '服务器已连接');
+      }
+    }
+  } catch (e) {
+    syncLog('连接失败: ' + e.message);
+    updateSyncStatus('error', '连接失败');
+  }
+}
+
+async function getAllLocalData() {
+  return {
+    memos: await dbGetAll('memos'),
+    scrapbook: await dbGetAll('scrapbook'),
+    notes: await dbGetAll('notes'),
+    playlist: await dbGetAll('playlist'),
+  };
+}
+
+async function replaceLocalData(data) {
+  const stores = ['memos', 'scrapbook', 'notes', 'playlist'];
+  for (const s of stores) {
+    await dbClear(s);
+    if (data[s]) {
+      for (const item of data[s]) await dbAdd(s, item);
+    }
+  }
+}
+
+function mergeData(remote, local) {
+  const merged = {};
+  for (const key of ['memos', 'scrapbook', 'notes', 'playlist']) {
+    const map = new Map();
+    for (const item of (remote[key] || [])) map.set(item.id, item);
+    for (const item of (local[key] || [])) {
+      const existing = map.get(item.id);
+      if (!existing) {
+        map.set(item.id, item);
+      } else {
+        const lt = item.updatedAt || item.createdAt || 0;
+        const rt = existing.updatedAt || existing.createdAt || 0;
+        if (lt >= rt) map.set(item.id, item);
+      }
+    }
+    merged[key] = Array.from(map.values());
+  }
+  return merged;
+}
+
+async function doSync() {
+  syncLog('正在同步...');
+  updateSyncStatus('syncing');
+  const cfg = getSyncConfig();
+  try {
+    const local = await getAllLocalData();
+    let merged;
+    if (cfg.mode === 'gist') {
+      const remote = await gistRead().catch(() => null);
+      merged = remote ? mergeData(remote, local) : local;
+      await gistCreateOrUpdate(merged);
+    } else {
+      merged = await serverFetch('/api/sync', {
+        method: 'POST',
+        body: JSON.stringify(local)
+      });
+    }
+    await replaceLocalData(merged);
+    renderMemos(); renderCalendar(); renderScrapbook(); renderNotes();
+    syncLog('同步完成！');
+    updateSyncStatus('connected', '已同步');
+  } catch (e) {
+    syncLog('同步失败: ' + e.message);
+    updateSyncStatus('error', '同步失败');
+  }
+}
+
+async function pullFromCloud() {
+  if (!confirm('这将用云端数据覆盖本地所有数据，确定吗？')) return;
+  syncLog('正在拉取云端数据...');
+  updateSyncStatus('syncing');
+  const cfg = getSyncConfig();
+  try {
+    let data;
+    if (cfg.mode === 'gist') {
+      data = await gistRead();
+      if (!data) throw new Error('Gist 中没有数据，请先推送');
+    } else {
+      data = await serverFetch('/api/data');
+    }
+    await replaceLocalData(data);
+    renderMemos(); renderCalendar(); renderScrapbook(); renderNotes();
+    await loadPlaylistFromDB();
+    syncLog('拉取完成！');
+    updateSyncStatus('connected', '已同步');
+  } catch (e) {
+    syncLog('拉取失败: ' + e.message);
+    updateSyncStatus('error');
+  }
+}
+
+async function pushToCloud() {
+  if (!confirm('这将用本地数据覆盖云端所有数据，确定吗？')) return;
+  syncLog('正在推送到云端...');
+  updateSyncStatus('syncing');
+  const cfg = getSyncConfig();
+  try {
+    const local = await getAllLocalData();
+    if (cfg.mode === 'gist') {
+      await gistCreateOrUpdate(local);
+    } else {
+      await serverFetch('/api/data', { method: 'PUT', body: JSON.stringify(local) });
+    }
+    syncLog('推送完成！');
+    updateSyncStatus('connected', '已同步');
+  } catch (e) {
+    syncLog('推送失败: ' + e.message);
+    updateSyncStatus('error');
+  }
+}
+
+let syncDebounceTimer = null;
+function triggerAutoSync() {
+  const cfg = getSyncConfig();
+  if (!cfg.autoSync) return;
+  const configured = cfg.mode === 'gist' ? cfg.gistToken : (cfg.url && cfg.token);
+  if (!configured) return;
+  clearTimeout(syncDebounceTimer);
+  syncDebounceTimer = setTimeout(() => doSync(), 2000);
+}
+
+/* ============================
+   INIT
+   ============================ */
+async function init() {
+  await openDB();
+  await loadPlaylistFromDB();
+  renderMemos();
+  renderCalendar();
+  renderScrapbook();
+  renderNotes();
+  updateSyncStatus();
+}
+init();
+
+/* ============================
+   SPLASH SCREEN
+   ============================ */
+(function() {
+  const d = new Date();
+  const days = ['日','一','二','三','四','五','六'];
+  const greetings = ['早安','上午好','中午好','下午好','傍晚好','晚安'];
+  const h = d.getHours();
+  const gi = h < 6 ? 5 : h < 9 ? 0 : h < 12 ? 1 : h < 14 ? 2 : h < 18 ? 3 : h < 20 ? 4 : 5;
+  const dateStr = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${days[d.getDay()]} · ${greetings[gi]}`;
+  const el = document.getElementById('splashDate');
+  if (el) el.textContent = dateStr;
+})();
+
+function dismissSplash() {
+  const splash = document.getElementById('splashScreen');
+  if (!splash) return;
+  splash.classList.add('hide');
+  setTimeout(() => splash.remove(), 600);
+}
+</script>
+</body>
+</html>
